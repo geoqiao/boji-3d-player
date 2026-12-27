@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="可交互的平板杠铃卧推 3D 演示。旋转视角、逐帧查看姿势与发力方向。">
+  <link rel="icon" href="data:,">
+  <title>平板杠铃卧推 · Boji 3D Player</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell"><span lang="en">Boji 3D Player</span></div>
+  </header>
+  <main class="shell">
+    <header class="intro">
+      <h1>平板杠铃卧推</h1>
+      <p>旋转视角，逐帧查看关节角度、杠铃轨迹与错姿。</p>
+    </header>
+    <div class="workbench">
+      <figure class="visual">
+        <div class="viewport">
+          <canvas id="viewer" tabindex="0" aria-label="平板杠铃卧推 3D 动作"
+            aria-describedby="visual-help">杠铃从胸部上方沿弧线推起，再受控下放。</canvas>
+          <div id="labels" class="labels" hidden></div>
+          <p id="loading" class="stage-message">正在加载 3D 模型…</p>
+          <p id="error" class="stage-message" role="alert" hidden></p>
+        </div>
+        <figcaption id="visual-help">拖拽或按方向键旋转 · 滚轮或双指缩放 · 点选身体查看肌群</figcaption>
+      </figure>
+      <aside class="controls" aria-label="动作控制">
+        <fieldset id="controls" disabled>
+          <legend class="sr-only">3D 播放器操作</legend>
+          <div class="control-section">
+            <h2>播放</h2>
+            <div class="playback">
+              <button id="play" class="primary" type="button">暂停</button>
+              <button id="previous" type="button" aria-label="上一帧">−1 帧</button>
+              <button id="next" type="button" aria-label="下一帧">+1 帧</button>
+              <label class="sr-only" for="speed">播放速度</label>
+              <select id="speed">
+                <option value="0.25">0.25×</option>
+                <option value="0.5">0.5×</option>
+                <option value="1" selected>1×</option>
+              </select>
+            </div>
+            <div class="timeline">
+              <label class="sr-only" for="seek">播放帧</label>
+              <input id="seek" type="range" min="0" max="0" value="0">
+              <span id="frame" aria-hidden="true">– / –</span>
+            </div>
+          </div>
+          <div class="control-section">
+            <h2 id="form-heading">姿势对比</h2>
+            <div class="toggle-group" role="group" aria-labelledby="form-heading">
+              <button id="good" type="button" aria-pressed="true">正确姿势</button>
+              <button id="wrong" type="button" aria-pressed="false">肘部外展</button>
+            </div>
+            <p id="form-note" class="detail">肘部沿自然角度下放，避免向两侧过度张开。</p>
+          </div>
+          <div class="control-section">
+            <h2 id="muscle-heading">肌群</h2>
+            <div id="muscles" class="muscles" role="group" aria-labelledby="muscle-heading">
+              <button data-muscle="0" type="button" aria-pressed="true">全部</button>
+              <button data-muscle="1" type="button" aria-pressed="false">胸肌</button>
+              <button data-muscle="2" type="button" aria-pressed="false">前三角肌</button>
+              <button data-muscle="3" type="button" aria-pressed="false">肱三头肌</button>
+            </div>
+          </div>
+          <div class="control-section guides">
+            <button id="bio" class="bio-button" type="button" aria-pressed="false">角度与发力线<span aria-hidden="true"></span></button>
+            <ul id="legend" class="legend" hidden>
+              <li><i class="drive"></i>推起轨迹</li>
+              <li><i class="gravity"></i>重力方向</li>
+              <li><i class="guide"></i>对齐参考</li>
+            </ul>
+          </div>
+        </fieldset>
+      </aside>
+    </div>
+  </main>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
